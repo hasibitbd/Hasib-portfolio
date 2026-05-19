@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Firewall and security blog image">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff014f"/><stop offset="1" stop-color="#151b25"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="900" height="520" fill="url(#bg)"/>
+  <g opacity=".16" fill="#fff">
+    <rect x="60" y="80" width="120" height="46" rx="12"/><rect x="205" y="80" width="120" height="46" rx="12"/><rect x="350" y="80" width="120" height="46" rx="12"/>
+    <rect x="95" y="155" width="120" height="46" rx="12"/><rect x="240" y="155" width="120" height="46" rx="12"/><rect x="385" y="155" width="120" height="46" rx="12"/>
+    <rect x="60" y="230" width="120" height="46" rx="12"/><rect x="205" y="230" width="120" height="46" rx="12"/><rect x="350" y="230" width="120" height="46" rx="12"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M610 95l145 58v103c0 99-58 158-145 195-87-37-145-96-145-195V153z" fill="#eff4fa" opacity=".94"/>
+    <path d="M552 258l43 43 88-103" fill="none" stroke="#ff014f" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="95" y="392" font-family="Arial, sans-serif" font-size="46" font-weight="900" fill="#fff">Firewall</text>
+  <text x="95" y="440" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#fff" opacity=".82">Monitoring Checklist</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Data center migration project thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset=".7" stop-color="#22324f"/>
+      <stop offset="1" stop-color="#ff0150"/>
+    </linearGradient>
+    <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#ccd6e4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".34"/>
+    </filter>
+  </defs>
+  <rect width="900" height="560" rx="34" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-opacity=".08" stroke-width="2">
+    <path d="M72 70h756M72 145h756M72 220h756M72 295h756M72 370h756M72 445h756"/>
+    <path d="M105 60v430M210 60v430M315 60v430M420 60v430M525 60v430M630 60v430M735 60v430"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="150" y="112" width="142" height="342" rx="22" fill="url(#rack)"/>
+    <rect x="379" y="82" width="142" height="372" rx="22" fill="url(#rack)"/>
+    <rect x="608" y="112" width="142" height="342" rx="22" fill="url(#rack)"/>
+  </g>
+  <g fill="#111827" opacity=".78">
+    <rect x="177" y="154" width="88" height="18" rx="9"/><rect x="177" y="206" width="88" height="18" rx="9"/><rect x="177" y="258" width="88" height="18" rx="9"/><rect x="177" y="310" width="88" height="18" rx="9"/><rect x="177" y="362" width="88" height="18" rx="9"/>
+    <rect x="406" y="128" width="88" height="18" rx="9"/><rect x="406" y="180" width="88" height="18" rx="9"/><rect x="406" y="232" width="88" height="18" rx="9"/><rect x="406" y="284" width="88" height="18" rx="9"/><rect x="406" y="336" width="88" height="18" rx="9"/>
+    <rect x="635" y="154" width="88" height="18" rx="9"/><rect x="635" y="206" width="88" height="18" rx="9"/><rect x="635" y="258" width="88" height="18" rx="9"/><rect x="635" y="310" width="88" height="18" rx="9"/><rect x="635" y="362" width="88" height="18" rx="9"/>
+  </g>
+  <g fill="#ff0150">
+    <circle cx="178" cy="420" r="8"/><circle cx="206" cy="420" r="8"/><circle cx="234" cy="420" r="8"/>
+    <circle cx="407" cy="414" r="8"/><circle cx="435" cy="414" r="8"/><circle cx="463" cy="414" r="8"/>
+    <circle cx="636" cy="420" r="8"/><circle cx="664" cy="420" r="8"/><circle cx="692" cy="420" r="8"/>
+  </g>
+  <path d="M290 280h89M521 280h88" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 20" opacity=".7"/>
+</svg>
