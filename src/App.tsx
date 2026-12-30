@@ -140,7 +140,7 @@ function App() {
   });
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
-  const [capstoneTab, setCapstoneTab] = useState<CapstoneTab>('overview');
+  const [capstoneTab, setCapstoneTab] = useState<CapstoneTab>('telemetry');
   const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
@@ -533,8 +533,12 @@ function App() {
                 <h3>{area.title}</h3>
                 <p>{area.text}</p>
                 <div className="chip-row">
-                  {area.tags.map((tag) => (
-                    <span className="chip" key={tag}>
+                  {area.tags.map((tag, tagIdx) => (
+                    <span
+                      className="chip chip-wave"
+                      style={{ '--chip-i': tagIdx } as CSSProperties}
+                      key={tag}
+                    >
                       {tag}
                     </span>
                   ))}
@@ -559,8 +563,12 @@ function App() {
                 <h3>Professional Experience</h3>
               </div>
               <div className="timeline-track">
-                {experience.map((item) => (
-                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
+                {experience.map((item, idx) => (
+                  <article
+                    className="surface-card timeline-card reveal-stagger"
+                    style={{ '--stagger': idx } as CSSProperties}
+                    key={`${item.title}-${item.period}`}
+                  >
                     <span className="timeline-node" aria-hidden="true" />
                     <div className="timeline-meta">
                       <span className="mono-badge">{item.period}</span>
@@ -589,8 +597,12 @@ function App() {
                 <h3>Education</h3>
               </div>
               <div className="timeline-track">
-                {education.map((item) => (
-                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
+                {education.map((item, idx) => (
+                  <article
+                    className="surface-card timeline-card reveal-stagger"
+                    style={{ '--stagger': idx } as CSSProperties}
+                    key={`${item.title}-${item.period}`}
+                  >
                     <span className="timeline-node" aria-hidden="true" />
                     <div className="timeline-meta">
                       <span className="mono-badge">{item.period}</span>
@@ -615,13 +627,22 @@ function App() {
           />
 
           <div className="skills-matrix">
-            {skillGroups.map((group) => (
-              <div className="surface-card skill-group-card" key={group.title}>
+            {skillGroups.map((group, groupIdx) => (
+              <div
+                className="surface-card skill-group-card spotlight-card reveal-stagger"
+                style={{ '--stagger': groupIdx } as CSSProperties}
+                onMouseMove={handleCardPointerMove}
+                key={group.title}
+              >
                 <h3>{group.title}</h3>
                 <p className="skill-group-sub">{group.subtitle}</p>
                 <div className="chip-row">
-                  {group.items.map((item) => (
-                    <span className="chip chip-solid" key={item}>
+                  {group.items.map((item, itemIdx) => (
+                    <span
+                      className="chip chip-solid chip-wave"
+                      style={{ '--chip-i': itemIdx } as CSSProperties}
+                      key={item}
+                    >
                       {item}
                     </span>
                   ))}
@@ -774,15 +795,6 @@ function App() {
               <button
                 type="button"
                 role="tab"
-                aria-selected={capstoneTab === 'overview'}
-                className={capstoneTab === 'overview' ? 'tab-btn active' : 'tab-btn'}
-                onClick={() => setCapstoneTab('overview')}
-              >
-                <Layers size={15} /> Architecture
-              </button>
-              <button
-                type="button"
-                role="tab"
                 aria-selected={capstoneTab === 'telemetry'}
                 className={capstoneTab === 'telemetry' ? 'tab-btn active' : 'tab-btn'}
                 onClick={() => setCapstoneTab('telemetry')}
@@ -797,6 +809,15 @@ function App() {
                 onClick={() => setCapstoneTab('workflow')}
               >
                 <Terminal size={15} /> Attack vs. Defense Lab
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={capstoneTab === 'overview'}
+                className={capstoneTab === 'overview' ? 'tab-btn active' : 'tab-btn'}
+                onClick={() => setCapstoneTab('overview')}
+              >
+                <Layers size={15} /> Architecture
               </button>
             </div>
 

@@ -2625,3 +2625,200 @@ html {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+/* =========================================================
+   FINE-GRAINED MICRO-ANIMATIONS: ALL BUTTONS, CHIPS & CARDS
+   ========================================================= */
+.btn,
+.tab-btn,
+.filter-btn,
+.icon-btn,
+.social-links a,
+.contact-socials > a:not(.cv-inline-btn),
+.modal-close,
+.lightbox-close {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover:not(:disabled),
+.tab-btn:hover,
+.filter-btn:hover,
+.icon-btn:hover,
+.social-links a:hover,
+.contact-socials > a:not(.cv-inline-btn):hover {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled),
+.tab-btn:active,
+.filter-btn:active,
+.icon-btn:active,
+.social-links a:active,
+.contact-socials > a:not(.cv-inline-btn):active,
+.modal-close:active,
+.lightbox-close:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.btn svg,
+.tab-btn svg,
+.social-links a svg,
+.contact-socials > a svg,
+.icon-btn svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover:not(:disabled) svg,
+.tab-btn:hover svg,
+.social-links a:hover svg,
+.contact-socials > a:hover svg {
+  transform: scale(1.12) translateY(-0.5px);
+}
+
+.theme-btn:hover svg {
+  transform: rotate(18deg) scale(1.1);
+}
+
+.modal-close:hover svg,
+.lightbox-close:hover svg {
+  transform: rotate(90deg);
+}
+
+.tab-btn.active,
+.filter-btn.active,
+.btn-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-btn.active::before,
+.filter-btn.active::before,
+.btn-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.tab-btn.active:hover::before,
+.filter-btn.active:hover::before,
+.btn-surface:hover::before {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.social-links a:hover,
+.contact-socials > a:not(.cv-inline-btn):hover,
+.icon-btn:hover {
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+}
+
+/* Staggered wave reveal + interactive micro-motion for ALL skill chips & tags */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.chip:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.22);
+}
+
+[data-theme="light"] .chip:hover {
+  border-color: #0284c7;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.13);
+  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.18);
+}
+
+.chip:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+[data-reveal] .chip-wave {
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+}
+
+[data-reveal].is-visible .chip-wave {
+  animation: chipWaveIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--chip-i, 0) * 28ms + 90ms);
+}
+
+@keyframes chipWaveIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover micro-lifts on KPI boxes, workflow cards, zone cards & contact rows */
+.kpi-box,
+.zone-card,
+.workflow-card,
+.contact-row {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+
+.kpi-box:hover,
+.zone-card:hover,
+.workflow-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-accent);
+  box-shadow: 0 10px 24px rgba(6, 182, 212, 0.14);
+}
+
+.contact-row:not(.static):hover {
+  transform: translateX(4px);
+  border-color: var(--border-accent);
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.14);
+}
+
+/* Timeline dot subtle glow on card hover */
+.timeline-node {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background-color 0.24s ease;
+}
+
+.timeline-card:hover .timeline-node {
+  transform: scale(1.22);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .chip-wave {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
