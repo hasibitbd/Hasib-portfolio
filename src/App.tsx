@@ -77,11 +77,11 @@ const initialForm: ContactForm = {
 
 const navLinks = [
   ['Focus', '#about'],
-  ['Capstone', '#capstone'],
-  ['Projects', '#projects'],
   ['Experience', '#experience'],
   ['Skills', '#skills'],
   ['Certs', '#certifications'],
+  ['Projects', '#projects'],
+  ['Capstone', '#capstone'],
   ['Articles', '#articles'],
   ['Contact', '#contact'],
 ] as const;
@@ -330,7 +330,7 @@ function App() {
               </a>
             ))}
             <a
-              className="btn btn-primary mobile-nav-cv"
+              className="btn btn-cv mobile-nav-cv"
               href={profile.cv}
               download
               onClick={() => setMenuOpen(false)}
@@ -349,7 +349,7 @@ function App() {
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <a className="btn btn-outline header-cv-btn" href={profile.cv} download>
+            <a className="btn btn-cv header-cv-btn" href={profile.cv} download>
               <Download size={16} /> CV
             </a>
             <button
@@ -392,10 +392,10 @@ function App() {
             <p className="hero-summary">{profile.summary}</p>
 
             <div className="hero-ctas">
-              <a className="btn btn-primary" href="#capstone">
-                <Activity size={17} /> View Capstone Lab
+              <a className="btn btn-primary" href="#projects">
+                <Layers size={17} /> View Projects
               </a>
-              <a className="btn btn-surface" href={profile.cv} download>
+              <a className="btn btn-cv" href={profile.cv} download>
                 <Download size={17} /> Download CV
               </a>
               <a className="btn btn-ghost" href="#contact">
@@ -493,6 +493,203 @@ function App() {
                       {tag}
                     </span>
                   ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* EXPERIENCE & EDUCATION */}
+        <section id="experience" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="CAREER & ACADEMICS"
+            title="Experience & Education"
+            subtitle="Five-plus years progressing from enterprise IT operations to active Network & Information Security Engineering."
+          />
+
+          <div className="timeline-grid">
+            <div className="timeline-col">
+              <div className="col-heading">
+                <Briefcase size={19} />
+                <h3>Professional Experience</h3>
+              </div>
+              <div className="timeline-track">
+                {experience.map((item) => (
+                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
+                    <span className="timeline-node" aria-hidden="true" />
+                    <div className="timeline-meta">
+                      <span className="mono-badge">{item.period}</span>
+                      {item.badge && <span className="live-badge">{item.badge}</span>}
+                    </div>
+                    <h4>{item.title}</h4>
+                    <p className="timeline-org">
+                      {item.organization}
+                      {item.location ? ` · ${item.location}` : ''}
+                    </p>
+                    {item.bullets && (
+                      <ul className="timeline-list">
+                        {item.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="timeline-col">
+              <div className="col-heading">
+                <GraduationCap size={19} />
+                <h3>Education</h3>
+              </div>
+              <div className="timeline-track">
+                {education.map((item) => (
+                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
+                    <span className="timeline-node" aria-hidden="true" />
+                    <div className="timeline-meta">
+                      <span className="mono-badge">{item.period}</span>
+                      {item.badge && <span className="accent-badge">{item.badge}</span>}
+                    </div>
+                    <h4>{item.title}</h4>
+                    <p className="timeline-org">{item.organization}</p>
+                    {item.description && <p className="timeline-desc">{item.description}</p>}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SKILLS MATRIX */}
+        <section id="skills" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="TECHNICAL TOOLKIT"
+            title="Skills & Platforms"
+            subtitle="Organized by operational domain — clearly separating production tools from hands-on lab and certification knowledge."
+          />
+
+          <div className="skills-matrix">
+            {skillGroups.map((group) => (
+              <div className="surface-card skill-group-card" key={group.title}>
+                <h3>{group.title}</h3>
+                <p className="skill-group-sub">{group.subtitle}</p>
+                <div className="chip-row">
+                  {group.items.map((item) => (
+                    <span className="chip chip-solid" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CERTIFICATIONS & TRYHACKME */}
+        <section id="certifications" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="CREDENTIALS & PRACTICE"
+            title="Certifications & TryHackMe"
+            subtitle="Industry-recognized defensive security, networking, cloud, and AI security certifications paired with continuous hands-on labs."
+          />
+
+          <div className="surface-card thm-banner">
+            <div className="thm-info">
+              <div className="thm-icon">
+                <Trophy size={26} />
+              </div>
+              <div>
+                <p className="eyebrow tight">TRYHACKME GLOBAL RANKING</p>
+                <h3>
+                  {tryHackMeSpotlight.rank} Globally · {tryHackMeSpotlight.league}
+                </h3>
+                <p>
+                  {tryHackMeSpotlight.path} · {tryHackMeSpotlight.events}
+                </p>
+              </div>
+            </div>
+            <a
+              className="btn btn-primary"
+              href={tryHackMeSpotlight.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Verify Profile <ExternalLink size={16} />
+            </a>
+          </div>
+
+          <div className="certs-grid">
+            {certifications.map((cert) => (
+              <div
+                className={cert.highlight ? 'surface-card cert-tile featured' : 'surface-card cert-tile'}
+                key={cert.title}
+              >
+                <div className="cert-tile-head">
+                  <Award size={20} />
+                  <span className="cert-cat">{cert.category}</span>
+                </div>
+                <h4>{cert.title}</h4>
+                <p>{cert.issuer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SELECTED PROJECTS */}
+        <section id="projects" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="SELECTED WORK"
+            title="Production & Enterprise Projects"
+            subtitle="Real-world SOC, firewall, migration, and multi-site infrastructure deployments. Click any card for full details."
+          />
+
+          <div className="filter-bar" role="group" aria-label="Filter projects by category">
+            {filterOptions.map((option) => (
+              <button
+                type="button"
+                key={option}
+                className={activeFilter === option ? 'filter-btn active' : 'filter-btn'}
+                onClick={() => setActiveFilter(option)}
+              >
+                {option} <span className="filter-count">{countForFilter(option)}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="cards-grid projects-grid" key={activeFilter}>
+            {filteredProjects.map((project, idx) => (
+              <article
+                className={`surface-card project-card card-enter accent-${project.accent}`}
+                style={{ '--stagger': idx } as CSSProperties}
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="project-banner">
+                  <div className="project-icon-wrap">{getProjectIcon(project.icon)}</div>
+                  <span className="project-cat">{project.category}</span>
+                </div>
+                <p className="project-org">{project.org}</p>
+                <h3>{project.title}</h3>
+                <p className="project-summary">{project.summary}</p>
+                <div className="chip-row">
+                  {project.stack.slice(0, 4).map((tag) => (
+                    <span className="chip" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="card-cta">
+                  <span>View case study</span>
+                  <ArrowUpRight size={16} />
                 </div>
               </article>
             ))}
@@ -742,203 +939,6 @@ function App() {
           </div>
         </section>
 
-        {/* SELECTED PROJECTS */}
-        <section id="projects" className="section section-divider" data-reveal>
-          <SectionHeader
-            eyebrow="SELECTED WORK"
-            title="Production & Enterprise Projects"
-            subtitle="Real-world SOC, firewall, migration, and multi-site infrastructure deployments. Click any card for full details."
-          />
-
-          <div className="filter-bar" role="group" aria-label="Filter projects by category">
-            {filterOptions.map((option) => (
-              <button
-                type="button"
-                key={option}
-                className={activeFilter === option ? 'filter-btn active' : 'filter-btn'}
-                onClick={() => setActiveFilter(option)}
-              >
-                {option} <span className="filter-count">{countForFilter(option)}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="cards-grid projects-grid" key={activeFilter}>
-            {filteredProjects.map((project, idx) => (
-              <article
-                className={`surface-card project-card card-enter accent-${project.accent}`}
-                style={{ '--stagger': idx } as CSSProperties}
-                key={project.id}
-                onClick={() => setSelectedProject(project)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedProject(project);
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-              >
-                <div className="project-banner">
-                  <div className="project-icon-wrap">{getProjectIcon(project.icon)}</div>
-                  <span className="project-cat">{project.category}</span>
-                </div>
-                <p className="project-org">{project.org}</p>
-                <h3>{project.title}</h3>
-                <p className="project-summary">{project.summary}</p>
-                <div className="chip-row">
-                  {project.stack.slice(0, 4).map((tag) => (
-                    <span className="chip" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="card-cta">
-                  <span>View case study</span>
-                  <ArrowUpRight size={16} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* EXPERIENCE & EDUCATION */}
-        <section id="experience" className="section section-divider" data-reveal>
-          <SectionHeader
-            eyebrow="CAREER & ACADEMICS"
-            title="Experience & Education"
-            subtitle="Five-plus years progressing from enterprise IT operations to active Network & Information Security Engineering."
-          />
-
-          <div className="timeline-grid">
-            <div className="timeline-col">
-              <div className="col-heading">
-                <Briefcase size={19} />
-                <h3>Professional Experience</h3>
-              </div>
-              <div className="timeline-track">
-                {experience.map((item) => (
-                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
-                    <span className="timeline-node" aria-hidden="true" />
-                    <div className="timeline-meta">
-                      <span className="mono-badge">{item.period}</span>
-                      {item.badge && <span className="live-badge">{item.badge}</span>}
-                    </div>
-                    <h4>{item.title}</h4>
-                    <p className="timeline-org">
-                      {item.organization}
-                      {item.location ? ` · ${item.location}` : ''}
-                    </p>
-                    {item.bullets && (
-                      <ul className="timeline-list">
-                        {item.bullets.map((bullet) => (
-                          <li key={bullet}>{bullet}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="timeline-col">
-              <div className="col-heading">
-                <GraduationCap size={19} />
-                <h3>Education</h3>
-              </div>
-              <div className="timeline-track">
-                {education.map((item) => (
-                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
-                    <span className="timeline-node" aria-hidden="true" />
-                    <div className="timeline-meta">
-                      <span className="mono-badge">{item.period}</span>
-                      {item.badge && <span className="accent-badge">{item.badge}</span>}
-                    </div>
-                    <h4>{item.title}</h4>
-                    <p className="timeline-org">{item.organization}</p>
-                    {item.description && <p className="timeline-desc">{item.description}</p>}
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SKILLS MATRIX */}
-        <section id="skills" className="section section-divider" data-reveal>
-          <SectionHeader
-            eyebrow="TECHNICAL TOOLKIT"
-            title="Skills & Platforms"
-            subtitle="Organized by operational domain — clearly separating production tools from hands-on lab and certification knowledge."
-          />
-
-          <div className="skills-matrix">
-            {skillGroups.map((group) => (
-              <div className="surface-card skill-group-card" key={group.title}>
-                <h3>{group.title}</h3>
-                <p className="skill-group-sub">{group.subtitle}</p>
-                <div className="chip-row">
-                  {group.items.map((item) => (
-                    <span className="chip chip-solid" key={item}>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CERTIFICATIONS & TRYHACKME */}
-        <section id="certifications" className="section section-divider" data-reveal>
-          <SectionHeader
-            eyebrow="CREDENTIALS & PRACTICE"
-            title="Certifications & TryHackMe"
-            subtitle="Industry-recognized defensive security, networking, cloud, and AI security certifications paired with continuous hands-on labs."
-          />
-
-          <div className="surface-card thm-banner">
-            <div className="thm-info">
-              <div className="thm-icon">
-                <Trophy size={26} />
-              </div>
-              <div>
-                <p className="eyebrow tight">TRYHACKME GLOBAL RANKING</p>
-                <h3>
-                  {tryHackMeSpotlight.rank} Globally · {tryHackMeSpotlight.league}
-                </h3>
-                <p>
-                  {tryHackMeSpotlight.path} · {tryHackMeSpotlight.events}
-                </p>
-              </div>
-            </div>
-            <a
-              className="btn btn-primary"
-              href={tryHackMeSpotlight.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Verify Profile <ExternalLink size={16} />
-            </a>
-          </div>
-
-          <div className="certs-grid">
-            {certifications.map((cert) => (
-              <div
-                className={cert.highlight ? 'surface-card cert-tile featured' : 'surface-card cert-tile'}
-                key={cert.title}
-              >
-                <div className="cert-tile-head">
-                  <Award size={20} />
-                  <span className="cert-cat">{cert.category}</span>
-                </div>
-                <h4>{cert.title}</h4>
-                <p>{cert.issuer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ARTICLES */}
         <section id="articles" className="section section-divider" data-reveal>
           <SectionHeader
@@ -1066,7 +1066,7 @@ function App() {
                 <a href={profile.tryhackme} target="_blank" rel="noreferrer" aria-label="TryHackMe">
                   <Flag size={18} />
                 </a>
-                <a className="btn btn-outline cv-inline-btn" href={profile.cv} download>
+                <a className="btn btn-cv cv-inline-btn" href={profile.cv} download>
                   <Download size={16} /> Download CV
                 </a>
               </div>
