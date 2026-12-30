@@ -1,68 +1,61 @@
-import { FormEvent, ReactNode, useState } from 'react';
+import { CSSProperties, FormEvent, ReactNode, useEffect, useState } from 'react';
 import {
+  Activity,
   ArrowUpRight,
   Award,
+  BookOpen,
   Briefcase,
-  Check,
+  Building2,
+  CheckCircle2,
   ChevronUp,
   Cloud,
-  Database,
   Download,
   ExternalLink,
+  Flame,
+  Flag,
   Github,
   GraduationCap,
+  Layers,
   Linkedin,
   Loader2,
+  Lock,
   Mail,
   MapPin,
   Menu,
+  Moon,
+  Network,
   Phone,
+  Radar,
   Send,
   Server,
+  ShieldAlert,
   ShieldCheck,
-  Wifi,
+  Sparkles,
+  Sun,
+  Terminal,
+  Trophy,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import hasibPhoto from './assets/hasib.jpeg';
-import projectNetwork from './assets/project-network.svg';
-import projectMail from './assets/project-mail.svg';
-import projectErp from './assets/project-erp.svg';
-import projectDataCenter from './assets/project-datacenter.svg';
-import projectOutlet from './assets/project-outlet.svg';
-import projectSecurity from './assets/project-security.svg';
-import blogNetwork from './assets/blog-network.svg';
-import blogCloud from './assets/blog-cloud.svg';
-import blogSecurity from './assets/blog-security.svg';
-
-type Service = {
-  title: string;
-  text: string;
-  icon: ReactNode;
-};
-
-type Project = {
-  category: string;
-  title: string;
-  description: string;
-  image: string;
-  stack: string[];
-};
-
-type BlogPost = {
-  category: string;
-  title: string;
-  read: string;
-  image: string;
-  link: string;
-};
-
-type TimelineItem = {
-  period: string;
-  title: string;
-  organization: string;
-  description: string;
-  badge?: string;
-};
+import capstoneArchitecture from './assets/capstone-architecture.webp';
+import {
+  ArticleItem,
+  ProjectCategory,
+  ProjectItem,
+  articles,
+  capstoneProject,
+  certifications,
+  education,
+  engagementModes,
+  experience,
+  focusAreas,
+  heroStats,
+  profile,
+  projects,
+  skillGroups,
+  tryHackMeSpotlight,
+} from './data/portfolioData';
 
 type ContactForm = {
   name: string;
@@ -72,310 +65,7 @@ type ContactForm = {
   message: string;
 };
 
-const profile = {
-  name: 'Md Hasibul Islam',
-  role: 'Network & Server Administrator',
-  location: 'Adabor, Dhaka, Bangladesh',
-  phone: '+8801953444067',
-  email: 'hasib.it.bd@gmail.com',
-  linkedin: 'https://linkedin.com/in/hasibit',
-  github: 'https://github.com/hasib-it',
-  cv: '/Md_Hasibul_Islam_CV.pdf',
-};
-
-const navLinks = [
-  ['Home', '#home'],
-  ['Features', '#features'],
-  ['Portfolio', '#portfolio'],
-  ['Resume', '#resume'],
-  ['Skills', '#skills'],
-  ['Pricing', '#pricing'],
-  ['Blog', '#blog'],
-  ['Contact', '#contact'],
-];
-
-const services: Service[] = [
-  {
-    title: 'Network Administration',
-    text: 'Stable routing, switching, VLAN, Wi-Fi, branch connectivity and bandwidth control for office and retail environments.',
-    icon: <Wifi />,
-  },
-  {
-    title: 'Server Administration',
-    text: 'Active Directory, DNS, DHCP, Group Policy, corporate email, virtualization and server health management.',
-    icon: <Server />,
-  },
-  {
-    title: 'Cloud Infrastructure',
-    text: 'AWS and Microsoft Azure resources configured for scalable, secure and highly available services.',
-    icon: <Cloud />,
-  },
-  {
-    title: 'Firewall & IT Security',
-    text: 'Firewall rules, access control, XDR mindset, secure operations and documentation for reliable protection.',
-    icon: <ShieldCheck />,
-  },
-  {
-    title: 'Data Center Operations',
-    text: 'Virtualization, storage, Dell/ASUS servers, migration support and technical documentation.',
-    icon: <Database />,
-  },
-  {
-    title: 'IT Support & Service Desk',
-    text: 'User support, printers, POS, IP phones, CCTV, end-user devices and day-to-day IT service delivery.',
-    icon: <Briefcase />,
-  },
-];
-
-const projects: Project[] = [
-  {
-    category: 'Network',
-    title: 'Network Migration – Agora Limited',
-    description:
-      'Migrated network from parent group dependency to an independent infrastructure with routers, switches, VLAN and firewall policies.',
-    image: projectNetwork,
-    stack: ['MikroTik', 'VLAN', 'Firewall', 'Branch Link'],
-  },
-  {
-    category: 'Email',
-    title: 'Mail System Migration',
-    description:
-      'Led corporate email migration including accounts, distribution groups, DNS/MX updates and user support before and after go-live.',
-    image: projectMail,
-    stack: ['DNS', 'MX Record', 'Email Admin', 'User Migration'],
-  },
-  {
-    category: 'ERP',
-    title: 'ERP System Migration',
-    description:
-      'Supported ERP migration for inventory, sales and finance operations with data migration and end-to-end testing.',
-    image: projectErp,
-    stack: ['ERP', 'Data Migration', 'Testing', 'Go-live'],
-  },
-  {
-    category: 'Data Center',
-    title: 'Data Center Migration',
-    description:
-      'Assisted with core server, storage and virtualization migration while keeping documentation updated.',
-    image: projectDataCenter,
-    stack: ['VMware', 'Hyper-V', 'Storage', 'Documentation'],
-  },
-  {
-    category: 'Retail IT',
-    title: 'New Outlet Opening',
-    description:
-      'Planned and deployed network, POS, CCTV and security infrastructure for new retail outlet launches.',
-    image: projectOutlet,
-    stack: ['POS', 'CCTV', 'Procurement', 'Vendor'],
-  },
-  {
-    category: 'Security',
-    title: 'CCTV & Store IT Operations',
-    description:
-      'Supported large-scale surveillance and store IT operations for reliable daily business continuity.',
-    image: projectSecurity,
-    stack: ['800+ CCTV', 'IP Phone', 'Printer', 'Scale'],
-  },
-  // New Pro-Level Projects
-  {
-    category: 'Cloud',
-    title: 'On-Premise to Cloud Migration',
-    description:
-      'Successfully migrated critical on-premise servers and workloads to AWS, improving scalability, disaster recovery, and reducing infrastructure cost.',
-    image: projectDataCenter,
-    stack: ['AWS', 'EC2', 'Migration', 'Cost Optimization'],
-  },
-  {
-    category: 'Migration',
-    title: 'Enterprise Data Center Migration',
-    description:
-      'Led end-to-end migration of core data center infrastructure including servers, storage, and virtualization platforms with zero critical downtime.',
-    image: projectDataCenter,
-    stack: ['VMware', 'Storage', 'Hyper-V', 'Planning'],
-  },
-  {
-    category: 'Security',
-    title: 'FortiGate Firewall & WAF Implementation',
-    description:
-      'Designed and implemented enterprise-grade security using FortiGate firewalls, Cortex XDR, and OPNsense WAF to strengthen network protection and visibility.',
-    image: projectSecurity,
-    stack: ['FortiGate', 'Cortex XDR', 'WAF', 'Zero Trust'],
-  },
-];
-
-const experience: TimelineItem[] = [
-  {
-    period: 'Aug 2024 – Present',
-    title: 'IT Officer',
-    organization: 'Agora Limited (Rahimafrooz Group)',
-    description:
-      'Managing network infrastructure, AD, DNS, DHCP, Group Policy, data center systems, MikroTik routers, Wi-Fi, cloud resources and corporate email.',
-    badge: 'Current',
-  },
-  {
-    period: 'Sep 2021 – Sep 2024',
-    title: 'IT Supervisor',
-    organization: 'Agora Limited (Rahimafrooz Group)',
-    description:
-      'Managed enterprise IT support, procurement, vendor negotiation, budgeting, outlet IT implementation and CCTV operations.',
-  },
-  {
-    period: 'Jun 2018 – Apr 2019',
-    title: 'IT Support Technician',
-    organization: 'Sokal Computer',
-    description:
-      'Provided desktop, laptop, OS, application, network, printer and routine maintenance support for users and small business clients.',
-  },
-];
-
-const education: TimelineItem[] = [
-  {
-    period: 'Jan 2026 – Jan 2028',
-    title: 'M.Sc. in Cyber Security',
-    organization: 'Bangladesh University of Professionals (BUP)',
-    description: 'Running postgraduate study focused on cyber security and secure infrastructure practices.',
-    badge: 'Running',
-  },
-  {
-    period: 'Jan 2019 – Nov 2022',
-    title: 'B.Sc. in Computer Science and Engineering',
-    organization: 'National University, Bangladesh',
-    description: 'Completed undergraduate study in computer science and engineering with CGPA 3.01.',
-  },
-  {
-    period: 'Jan 2016 – May 2018',
-    title: 'Higher Secondary Certificate, Science',
-    organization: 'Satkhira Govt College',
-    description: 'Completed HSC in science with GPA 4.25.',
-  },
-];
-
-const certifications = [
-  'AWS Certified Solutions Architect – Associate',
-  'Cisco Certified Network Associate (CCNA)',
-  'MTCNA – MikroTik Certified Network Associate',
-  'Microsoft 365 Administration',
-  'Server Administration',
-  'Red Hat Enterprise Linux Fundamentals',
-  'GitHub Foundation Certified',
-  'Ethical Hacker (Cisco)',
-];
-
-const skills = [
-  ['Network Administration', 94],
-  ['Server Administration', 90],
-  ['MikroTik & Firewall', 88],
-  ['VMware / Hyper-V', 84],
-  ['AWS / Azure Cloud', 80],
-  ['IT Support & Service Desk', 95],
-];
-
-const tools = ['AWS', 'Azure', 'Cisco', 'MikroTik', 'VMware', 'Hyper-V', 'Microsoft 365', 'Linux', 'Docker', 'Active Directory'];
-
-const plans = [
-  {
-    name: 'Consultation',
-    price: '$30',
-    subtitle: 'Remote IT guidance',
-    features: ['Infrastructure review', 'Network troubleshooting', 'Security checklist', 'Written action plan'],
-  },
-  {
-    name: 'Standard',
-    price: '$150',
-    subtitle: 'Setup or small project',
-    featured: true,
-    features: ['Router/firewall setup', 'Wi-Fi optimization', 'Server basic setup', 'Documentation included'],
-  },
-  {
-    name: 'Premium',
-    price: 'Custom',
-    subtitle: 'Business infrastructure',
-    features: ['Migration planning', 'Cloud/server support', 'Vendor coordination', 'Priority maintenance'],
-  },
-];
-
-const blogPosts: BlogPost[] = [
-  {
-    category: 'NETWORK',
-    title: 'How to Plan a Stable Branch Network for Retail Operations',
-    read: '4 min read',
-    image: blogNetwork,
-    link: '#', // Now opens modal instead of external link
-  },
-  {
-    category: 'CLOUD',
-    title: 'Simple Cloud Practices to Keep Small Business Services Available',
-    read: '5 min read',
-    image: blogCloud,
-    link: '#',
-  },
-  {
-    category: 'SECURITY',
-    title: 'Firewall, Documentation and Monitoring: The Daily IT Checklist',
-    read: '3 min read',
-    image: blogSecurity,
-    link: '#',
-  },
-];
-
-// Full blog content for modal
-const blogContents: Record<string, { content: string; category: string; read: string }> = {
-  'How to Plan a Stable Branch Network for Retail Operations': {
-    category: 'NETWORK',
-    read: '4 min read',
-    content: `I’ve spent years building and maintaining networks for retail chains, and one thing I’ve learned the hard way is this: a “working” network and a “reliable” network are two very different things.
-
-When you have 30, 50, or even 100+ outlets, small issues compound quickly. A flaky connection at one store doesn’t just annoy staff — it can stop sales, frustrate customers, and create reporting nightmares at head office.
-
-Here’s how I approach building branch networks that actually stay stable.
-
-Most people start by picking routers and switches. I start by understanding traffic flow. In retail, not all data is equal. POS transactions, CCTV feeds, staff devices, and guest Wi-Fi all behave differently and have different priorities. Treating them the same is usually where problems begin.
-
-I almost always use VLANs to separate traffic. It’s not just about security — it’s about control. When something goes wrong (and it will), being able to isolate the problem quickly saves hours of troubleshooting.
-
-For connectivity, I’ve moved away from relying on a single ISP at branches. Even good providers have bad days. Having a secondary link with proper failover has saved us more times than I can count, especially during peak sales periods.
-
-Monitoring is another area most people underinvest in. You can’t manage what you can’t see. I set up centralized visibility so I know about issues before store managers call me. That single change reduced our mean time to resolution dramatically.
-
-At the end of the day, a good branch network isn’t about having the most expensive gear. It’s about thoughtful design, clear segmentation, and the discipline to monitor and maintain it consistently.`,
-  },
-
-  'Simple Cloud Practices to Keep Small Business Services Available': {
-    category: 'CLOUD',
-    read: '5 min read',
-    content: `Cloud adoption has become very common, but I still see many businesses struggling with downtime, unexpected costs, or systems that feel slower than their old on-premise setup.
-
-The truth is, moving to the cloud doesn’t automatically make things better. How you use it matters much more than where you host it.
-
-For most small and mid-sized businesses, I usually recommend keeping things relatively simple. You don’t need multi-region active-active setups or complex orchestration tools in the beginning. What you do need is basic resilience — running your workload across at least two availability zones, proper health checks, and the ability to scale when needed.
-
-One mistake I see often is trying to manage everything manually. Using managed services (like managed databases or object storage) removes a lot of operational burden and usually improves reliability at the same time.
-
-Backups are another area where people get overconfident. Having backups is one thing. Knowing they actually work when you need them is another. I’ve seen teams discover during an incident that their backup process had been failing silently for months.
-
-Monitoring and cost control also go hand in hand. It’s very easy to lose visibility of what’s running and how much it’s costing. Setting up basic alerts for both performance and spending has saved more than one client from unpleasant surprises.
-
-At the end of the day, reliable cloud infrastructure comes down to discipline more than complexity. Start simple, monitor everything, and improve gradually.`,
-  },
-
-  'Firewall, Documentation and Monitoring: The Daily IT Checklist': {
-    category: 'SECURITY',
-    read: '3 min read',
-    content: `After managing IT infrastructure for retail and enterprise environments for years, I’ve come to believe that consistency matters more than almost anything else.
-
-The teams that have the fewest major incidents aren’t necessarily the ones with the most advanced tools. They’re usually the ones who do the basics well, every single day.
-
-I’ve developed a simple daily rhythm that helps catch problems early. It doesn’t take more than 15–20 minutes, but it dramatically reduces firefighting later.
-
-Every morning I quickly review what happened overnight — alerts, backup status, and any unusual activity. Then I take a quick look at our critical systems and firewall logs. These small checks have helped me spot issues before they turned into outages more times than I can remember.
-
-Documentation is another habit I’ve become strict about. When you make a change and don’t write it down, you’re creating future problems for yourself or someone else. I’ve seen too many situations where someone spent hours troubleshooting something that was documented somewhere — just not where anyone looked.
-
-At the end of the day, I spend a few minutes reviewing security-related logs and noting anything worth remembering. It’s not glamorous work, but it builds real operational stability over time.
-
-The biggest lesson I’ve learned is this: in IT, small consistent actions almost always beat occasional heroic efforts.`,
-  },
-};
+type CapstoneTab = 'overview' | 'telemetry' | 'workflow';
 
 const initialForm: ContactForm = {
   name: '',
@@ -385,18 +75,175 @@ const initialForm: ContactForm = {
   message: '',
 };
 
-// Web3Forms Access Key (from .env)
-const WEB3FORMS_ACCESS_KEY =
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '21ee41d3-2209-4d9e-8d2d-0b2f67716b4e';
+const navLinks = [
+  ['Focus', '#about'],
+  ['Capstone', '#capstone'],
+  ['Projects', '#projects'],
+  ['Experience', '#experience'],
+  ['Skills', '#skills'],
+  ['Certs', '#certifications'],
+  ['Articles', '#articles'],
+  ['Contact', '#contact'],
+] as const;
+
+const filterOptions: Array<'All' | ProjectCategory> = [
+  'All',
+  'SOC & SIEM',
+  'Network & Firewall',
+  'Infrastructure & Cloud',
+];
+
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+
+function getFocusIcon(icon: (typeof focusAreas)[number]['icon']): ReactNode {
+  switch (icon) {
+    case 'radar':
+      return <Radar size={22} />;
+    case 'shield':
+      return <ShieldCheck size={22} />;
+    case 'firewall':
+      return <Flame size={22} />;
+    case 'server':
+      return <Server size={22} />;
+    case 'cloud':
+      return <Cloud size={22} />;
+    case 'sparkles':
+      return <Sparkles size={22} />;
+  }
+}
+
+function getProjectIcon(icon: ProjectItem['icon']): ReactNode {
+  switch (icon) {
+    case 'soc':
+      return <ShieldAlert size={28} />;
+    case 'network':
+      return <Network size={28} />;
+    case 'firewall':
+      return <Lock size={28} />;
+    case 'cloud':
+      return <Cloud size={28} />;
+    case 'datacenter':
+      return <Server size={28} />;
+    case 'retail':
+      return <Building2 size={28} />;
+  }
+}
 
 function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('hasib-theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [capstoneTab, setCapstoneTab] = useState<CapstoneTab>('overview');
+  const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
+  const [capstoneModalOpen, setCapstoneModalOpen] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [form, setForm] = useState<ContactForm>(initialForm);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [statusText, setStatusText] = useState('');
-  const [selectedBlog, setSelectedBlog] = useState<string | null>(null); // For blog modal
-  const [activeFilter, setActiveFilter] = useState<'All' | 'Network' | 'Cloud' | 'Migration' | 'Security'>('All');
-  const [activeResumeTab, setActiveResumeTab] = useState<'Experience' | 'Education' | 'Certifications'>('Experience');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('hasib-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % profile.roles.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    let ticking = false;
+    const updateScroll = () => {
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setShowScrollTop(y > 420);
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScroll);
+      }
+    };
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!elements.length) return;
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const anyModalOpen = Boolean(
+    selectedProject || selectedArticle || capstoneModalOpen || lightboxOpen
+  );
+
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (lightboxOpen) {
+          setLightboxOpen(false);
+        } else {
+          setSelectedProject(null);
+          setSelectedArticle(null);
+          setCapstoneModalOpen(false);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [anyModalOpen, lightboxOpen]);
+
+  const filteredProjects =
+    activeFilter === 'All'
+      ? projects
+      : projects.filter((project) => project.category === activeFilter);
+
+  const countForFilter = (filter: 'All' | ProjectCategory) =>
+    filter === 'All'
+      ? projects.length
+      : projects.filter((project) => project.category === filter).length;
 
   const updateField = (field: keyof ContactForm, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -404,6 +251,13 @@ function App() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus('error');
+      setStatusText(
+        `Contact form is temporarily unavailable. Please email me directly at ${profile.email}.`
+      );
+      return;
+    }
     setStatus('loading');
     setStatusText('Sending your message...');
 
@@ -427,8 +281,7 @@ function App() {
           phone: cleanPhone,
           subject: cleanSubject,
           message: cleanMessage,
-          // Optional: Add honeypot for spam protection
-          botcheck: '', // Leave empty - Web3Forms uses this as honeypot
+          botcheck: '',
         }),
       });
 
@@ -439,138 +292,206 @@ function App() {
         setStatus('success');
         setStatusText('Thank you! Your message has been sent successfully.');
       } else {
-        console.error('Web3Forms error:', result);
         setStatus('error');
         setStatusText(result.message || 'Something went wrong. Please try again later.');
       }
-    } catch (error) {
-      console.error('Form submission failed:', error);
+    } catch {
       setStatus('error');
       setStatusText('Network error. Please check your internet connection and try again.');
     }
   };
 
+  const totalSeverity = capstoneProject.severityBreakdown.reduce(
+    (sum, item) => sum + item.count,
+    0
+  );
+  const donutRadius = 56;
+  const donutCircumference = 2 * Math.PI * donutRadius;
+  let cumulativeOffset = 0;
+
   return (
-    <>
+    <div className="app-shell">
+      <div className="bg-grid" aria-hidden="true" />
+
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="Go to home">
-          <img src={hasibPhoto} alt="Md Hasibul Islam" />
-          <span>HASIB</span>
-        </a>
-
-        <nav className={menuOpen ? 'nav active' : 'nav'} aria-label="Main navigation">
-          {navLinks.map(([label, link]) => (
-            <a key={label} href={link} onClick={() => setMenuOpen(false)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="header-actions">
-          <a className="btn btn-soft" href={profile.cv} download>
-            <Download size={18} /> CV
+        <div className="header-inner">
+          <a className="brand" href="#home" aria-label="Go to top">
+            <img src={hasibPhoto} alt={profile.name} />
+            <span className="brand-text">
+              {profile.monogram}
+              <span className="brand-dot">.</span>
+            </span>
           </a>
-          <button className="menu-btn" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle menu">
-            {menuOpen ? <X /> : <Menu />}
-          </button>
+
+          <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
+            {navLinks.map(([label, href]) => (
+              <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+                {label}
+              </a>
+            ))}
+            <a
+              className="btn btn-primary mobile-nav-cv"
+              href={profile.cv}
+              download
+              onClick={() => setMenuOpen(false)}
+            >
+              <Download size={16} /> Download CV
+            </a>
+          </nav>
+
+          <div className="header-actions">
+            <button
+              type="button"
+              className="icon-btn theme-btn"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <a className="btn btn-outline header-cv-btn" href={profile.cv} download>
+              <Download size={16} /> CV
+            </a>
+            <button
+              type="button"
+              className="icon-btn menu-btn"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
+        <div
+          className="scroll-progress"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
       </header>
 
       <main>
-        <section id="home" className="hero section-pad">
-          <div className="hero-content reveal">
-            <p className="eyebrow">WELCOME TO MY WORLD</p>
-            <h1>
-              Hi, I’m <span>{profile.name}</span>
-            </h1>
-            <h2>
-              a <span className="typewriter">IT Infrastructure Specialist.</span>
-            </h2>
-            <p className="hero-text">
-              Network and Server Administrator with hands-on experience in IT infrastructure, data center
-              operations, network security, cloud technologies and large-scale system migrations.
+        {/* HERO */}
+        <section id="home" className="section hero">
+          <div className="hero-content hero-enter">
+            <div className="status-pill">
+              <span className="pulse-dot" />
+              <span>{profile.statusText}</span>
+            </div>
+
+            <h1 className="hero-title">{profile.name}</h1>
+
+            <p className="hero-role" aria-live="polite">
+              <span className="role-prefix">&gt;_</span>{' '}
+              <span key={roleIndex} className="role-value">
+                {profile.roles[roleIndex]}
+              </span>
+              <span className="role-caret" aria-hidden="true" />
             </p>
 
-            <div className="hero-buttons">
-              <a className="btn btn-primary" href="#contact">
-                Hire Me <ArrowUpRight size={18} />
+            <p className="hero-summary">{profile.summary}</p>
+
+            <div className="hero-ctas">
+              <a className="btn btn-primary" href="#capstone">
+                <Activity size={17} /> View Capstone Lab
               </a>
-              <a className="btn btn-ghost" href={profile.cv} download>
-                Download Resume <Download size={18} />
+              <a className="btn btn-surface" href={profile.cv} download>
+                <Download size={17} /> Download CV
+              </a>
+              <a className="btn btn-ghost" href="#contact">
+                Get in Touch <ArrowUpRight size={17} />
               </a>
             </div>
 
-            <div className="social-row">
-              <span>Find with me</span>
-              <div>
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-                  <Linkedin />
-                </a>
-                <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
-                  <Github />
-                </a>
-                <a href={`mailto:${profile.email}`} aria-label="Send email">
-                  <Mail />
-                </a>
+            <div className="social-links">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+              >
+                <Linkedin size={18} />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+              >
+                <Github size={18} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profile.tryhackme}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TryHackMe profile"
+              >
+                <Flag size={18} />
+                <span>TryHackMe</span>
+              </a>
+              <a href={`mailto:${profile.email}`} aria-label="Send email">
+                <Mail size={18} />
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-visual hero-enter-delay">
+            <div className="portrait-frame">
+              <div className="portrait-glow" aria-hidden="true" />
+              <img src={hasibPhoto} alt="Md Hasibul Islam portrait" />
+              <div className="portrait-badge badge-top">
+                <Trophy size={15} />
+                <span>TryHackMe Top 3%</span>
+              </div>
+              <div className="portrait-badge badge-bottom">
+                <ShieldCheck size={15} />
+                <span>CySA+ · AWS SAA · CCNA</span>
               </div>
             </div>
           </div>
-
-          <div className="hero-image-wrap reveal delay-1">
-            <div className="hero-card-bg" />
-            <img className="hero-image" src={hasibPhoto} alt="Md Hasibul Islam professional portrait" />
-          </div>
         </section>
 
-        <section id="features" className="section-pad section-line">
-          <SectionTitle eyebrow="FEATURES" title="What I Do" align="left" />
-          <div className="grid cards-grid">
-            {services.map((item) => (
-              <article className="neo-card service-card" key={item.title}>
-                <div className="icon-box">{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="portfolio" className="section-pad section-line">
-          <SectionTitle eyebrow="VISIT MY PORTFOLIO AND KEEP YOUR FEEDBACK" title="My Portfolio" />
-          <div className="portfolio-filter" aria-label="Portfolio categories">
-            {(['All', 'Network', 'Cloud', 'Migration', 'Security'] as const).map((filter) => (
-              <button
-                key={filter}
-                className={activeFilter === filter ? 'active' : ''}
-                onClick={() => setActiveFilter(filter)}
+        {/* METRICS STRIP */}
+        <section className="section stats-section" aria-label="Key career highlights" data-reveal>
+          <div className="stats-grid">
+            {heroStats.map((stat, idx) => (
+              <div
+                className="surface-card stat-card reveal-stagger"
+                style={{ '--stagger': idx } as CSSProperties}
+                key={stat.label}
               >
-                {filter === 'All' ? 'All Projects' : filter}
-              </button>
+                <strong className="stat-value">{stat.value}</strong>
+                <span className="stat-label">{stat.label}</span>
+              </div>
             ))}
           </div>
-          <div className="grid portfolio-grid">
-            {projects
-              .filter((project) =>
-                activeFilter === 'All' ? true : project.category === activeFilter
-              )
-              .map((project) => (
-              <article className="neo-card project-card" key={project.title}>
-                <div className="project-thumb">
-                  <img src={project.image} alt={`${project.title} thumbnail`} loading="lazy" />
-                  <div className="project-thumb-overlay">
-                    <span>{project.category}</span>
-                    <ExternalLink />
-                  </div>
-                </div>
-                <div className="project-meta">
-                  <span>{project.category}</span>
-                  <span>Professional Project</span>
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="tag-list">
-                  {project.stack.map((tag) => (
-                    <small key={tag}>{tag}</small>
+        </section>
+
+        {/* CORE FOCUS */}
+        <section id="about" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="CORE CAPABILITIES"
+            title="Defensive Security & Enterprise Operations"
+            subtitle="Practical blue-team operations grounded in five years of multi-site network, server, identity, and cloud administration."
+          />
+          <div className="cards-grid focus-grid">
+            {focusAreas.map((area, idx) => (
+              <article
+                className="surface-card focus-card reveal-stagger"
+                style={{ '--stagger': idx } as CSSProperties}
+                key={area.id}
+              >
+                <div className="focus-icon">{getFocusIcon(area.icon)}</div>
+                <h3>{area.title}</h3>
+                <p>{area.text}</p>
+                <div className="chip-row">
+                  {area.tags.map((tag) => (
+                    <span className="chip" key={tag}>
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </article>
@@ -578,223 +499,648 @@ function App() {
           </div>
         </section>
 
-        <section id="resume" className="section-pad section-line">
-          <SectionTitle eyebrow="PROFESSIONAL JOURNEY" title="My Resume" />
-          <div className="resume-tabs">
-            <a href="#experience" className={activeResumeTab === 'Experience' ? 'active' : ''} onClick={() => setActiveResumeTab('Experience')}>
-              Experience
-            </a>
-            <a href="#education" className={activeResumeTab === 'Education' ? 'active' : ''} onClick={() => setActiveResumeTab('Education')}>
-              Education
-            </a>
-            <a href="#certifications" className={activeResumeTab === 'Certifications' ? 'active' : ''} onClick={() => setActiveResumeTab('Certifications')}>
-              Certifications
-            </a>
-          </div>
+        {/* CAPSTONE SPOTLIGHT */}
+        <section id="capstone" className="section section-divider" data-reveal>
+          <div className="capstone-shell surface-card">
+            <div className="capstone-top">
+              <div>
+                <p className="eyebrow">{capstoneProject.eyebrow}</p>
+                <h2 className="capstone-title">{capstoneProject.title}</h2>
+                <p className="capstone-subtitle">{capstoneProject.subtitle}</p>
+              </div>
+              <span className="verified-pill">
+                <CheckCircle2 size={14} /> {capstoneProject.badge}
+              </span>
+            </div>
 
-          {/* All content visible - Tabs work as anchor navigation */}
-          <div className="resume-layout">
-            <div id="experience">
-              <Timeline title="Job Experience" icon={<Briefcase />} items={experience} />
-            </div>
-            <div id="education">
-              <Timeline title="Education Quality" icon={<GraduationCap />} items={education} />
-            </div>
-          </div>
-
-          <div id="certifications" className="neo-card cert-card" style={{ marginTop: '24px' }}>
-            <div className="section-mini-title">
-              <Award /> Certifications
-            </div>
-            <div className="cert-list">
-              {certifications.map((cert) => (
-                <span key={cert}>
-                  <Check size={16} /> {cert}
-                </span>
+            {/* KPI Row */}
+            <div className="capstone-kpis">
+              {capstoneProject.kpis.map((kpi) => (
+                <div className="kpi-box" key={kpi.label}>
+                  <span className="kpi-label">{kpi.label}</span>
+                  <strong className="kpi-value">{kpi.value}</strong>
+                  <span className="kpi-sub">{kpi.sub}</span>
+                </div>
               ))}
             </div>
+
+            {/* Interactive Tabs */}
+            <div className="tab-bar" role="tablist" aria-label="Capstone views">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={capstoneTab === 'overview'}
+                className={capstoneTab === 'overview' ? 'tab-btn active' : 'tab-btn'}
+                onClick={() => setCapstoneTab('overview')}
+              >
+                <Layers size={15} /> Architecture
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={capstoneTab === 'telemetry'}
+                className={capstoneTab === 'telemetry' ? 'tab-btn active' : 'tab-btn'}
+                onClick={() => setCapstoneTab('telemetry')}
+              >
+                <Activity size={15} /> Telemetry Dashboard
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={capstoneTab === 'workflow'}
+                className={capstoneTab === 'workflow' ? 'tab-btn active' : 'tab-btn'}
+                onClick={() => setCapstoneTab('workflow')}
+              >
+                <Terminal size={15} /> Attack vs. Defense Lab
+              </button>
+            </div>
+
+            {capstoneTab === 'overview' && (
+              <div className="capstone-panel panel-enter" key="tab-overview">
+                <button
+                  type="button"
+                  className="arch-preview"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="Zoom full Capstone architecture diagram"
+                >
+                  <img
+                    src={capstoneArchitecture}
+                    alt="Automated VAPT-Driven Adaptive Security Framework Architecture Diagram"
+                  />
+                  <span className="arch-zoom-hint">
+                    <ZoomIn size={15} /> Click to inspect full diagram
+                  </span>
+                </button>
+                <div className="zones-grid">
+                  {capstoneProject.zones.map((zone) => (
+                    <div className="zone-card" key={zone.name}>
+                      <span className="mono-badge">{zone.cidr}</span>
+                      <h4>{zone.name}</h4>
+                      <p>{zone.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {capstoneTab === 'telemetry' && (
+              <div className="capstone-panel telemetry-grid panel-enter" key="tab-telemetry">
+                <div className="telemetry-card">
+                  <h4>DefectDojo Severity Breakdown</h4>
+                  <div className="donut-layout">
+                    <svg
+                      width="156"
+                      height="156"
+                      viewBox="0 0 156 156"
+                      role="img"
+                      aria-label="DefectDojo finding severity distribution totaling 86 findings"
+                    >
+                      <circle
+                        cx="78"
+                        cy="78"
+                        r={donutRadius}
+                        fill="none"
+                        stroke="var(--border-subtle)"
+                        strokeWidth="20"
+                      />
+                      {capstoneProject.severityBreakdown.map((item) => {
+                        const length = (item.count / totalSeverity) * donutCircumference;
+                        const offset = cumulativeOffset;
+                        cumulativeOffset += length;
+                        return (
+                          <circle
+                            key={item.label}
+                            cx="78"
+                            cy="78"
+                            r={donutRadius}
+                            fill="none"
+                            stroke={item.color}
+                            strokeWidth="20"
+                            strokeDasharray={`${length} ${donutCircumference}`}
+                            strokeDashoffset={-offset}
+                            transform="rotate(-90 78 78)"
+                          />
+                        );
+                      })}
+                      <text
+                        x="78"
+                        y="74"
+                        textAnchor="middle"
+                        fill="var(--text)"
+                        fontSize="24"
+                        fontWeight="700"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        86
+                      </text>
+                      <text
+                        x="78"
+                        y="94"
+                        textAnchor="middle"
+                        fill="var(--text-secondary)"
+                        fontSize="11"
+                      >
+                        Findings
+                      </text>
+                    </svg>
+                    <div className="donut-legend">
+                      {capstoneProject.severityBreakdown.map((item) => (
+                        <div className="legend-item" key={item.label}>
+                          <span>
+                            <i className="legend-dot" style={{ background: item.color }} />
+                            {item.label}
+                          </span>
+                          <span className="mono-text">
+                            <strong>{item.count}</strong> ({item.active} active)
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="telemetry-card">
+                  <h4>Elastic SIEM Rules (1,176 Active Alerts)</h4>
+                  <div className="rules-list">
+                    {capstoneProject.siemRules.map((rule) => (
+                      <div className="rule-row" key={rule.name}>
+                        <div className="rule-meta">
+                          <span className="mono-text rule-name">{rule.name}</span>
+                          <span className="mono-text rule-count">
+                            {rule.count} ({rule.pct}%)
+                          </span>
+                        </div>
+                        <div className="rule-track">
+                          <div
+                            className="rule-fill"
+                            style={{
+                              width: `${Math.max(rule.pct, 3)}%`,
+                              background: rule.color,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {capstoneTab === 'workflow' && (
+              <div className="capstone-panel panel-enter" key="tab-workflow">
+                <div className="workflow-grid">
+                  {capstoneProject.workflowSteps.map((ws) => (
+                    <div className="workflow-card" key={ws.step}>
+                      <span className="mono-badge">STEP {ws.step}</span>
+                      <h4>{ws.title}</h4>
+                      <p>{ws.text}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="table-wrap">
+                  <table className="sim-table">
+                    <thead>
+                      <tr>
+                        <th>Tool / Phase</th>
+                        <th>Lab Command</th>
+                        <th>Defense Outcome</th>
+                        <th>SIEM Rule</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {capstoneProject.attackSimulation.map((row) => (
+                        <tr key={row.tool}>
+                          <td><strong>{row.tool}</strong></td>
+                          <td><code>{row.command}</code></td>
+                          <td>{row.result}</td>
+                          <td><span className="mono-inline">{row.evidence}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            <div className="capstone-footer">
+              <div className="chip-row">
+                {capstoneProject.stack.map((tech) => (
+                  <span className="chip" key={tech}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setCapstoneModalOpen(true)}
+              >
+                Full Case Study <ArrowUpRight size={16} />
+              </button>
+            </div>
+            <p className="lab-disclaimer">{capstoneProject.note}</p>
           </div>
         </section>
 
-        <section id="skills" className="section-pad section-line">
-          <div className="skills-layout">
-            <div>
-              <SectionTitle eyebrow="CORE COMPETENCIES" title="Professional Skills" align="left" />
-              <div className="skill-list">
-                {skills.map(([name, value]) => (
-                  <div className="skill" key={name}>
-                    <div>
-                      <span>{name}</span>
-                      <strong>{value}%</strong>
+        {/* SELECTED PROJECTS */}
+        <section id="projects" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="SELECTED WORK"
+            title="Production & Enterprise Projects"
+            subtitle="Real-world SOC, firewall, migration, and multi-site infrastructure deployments. Click any card for full details."
+          />
+
+          <div className="filter-bar" role="group" aria-label="Filter projects by category">
+            {filterOptions.map((option) => (
+              <button
+                type="button"
+                key={option}
+                className={activeFilter === option ? 'filter-btn active' : 'filter-btn'}
+                onClick={() => setActiveFilter(option)}
+              >
+                {option} <span className="filter-count">{countForFilter(option)}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="cards-grid projects-grid" key={activeFilter}>
+            {filteredProjects.map((project, idx) => (
+              <article
+                className={`surface-card project-card card-enter accent-${project.accent}`}
+                style={{ '--stagger': idx } as CSSProperties}
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="project-banner">
+                  <div className="project-icon-wrap">{getProjectIcon(project.icon)}</div>
+                  <span className="project-cat">{project.category}</span>
+                </div>
+                <p className="project-org">{project.org}</p>
+                <h3>{project.title}</h3>
+                <p className="project-summary">{project.summary}</p>
+                <div className="chip-row">
+                  {project.stack.slice(0, 4).map((tag) => (
+                    <span className="chip" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="card-cta">
+                  <span>View case study</span>
+                  <ArrowUpRight size={16} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* EXPERIENCE & EDUCATION */}
+        <section id="experience" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="CAREER & ACADEMICS"
+            title="Experience & Education"
+            subtitle="Five-plus years progressing from enterprise IT operations to active Network & Information Security Engineering."
+          />
+
+          <div className="timeline-grid">
+            <div className="timeline-col">
+              <div className="col-heading">
+                <Briefcase size={19} />
+                <h3>Professional Experience</h3>
+              </div>
+              <div className="timeline-track">
+                {experience.map((item) => (
+                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
+                    <span className="timeline-node" aria-hidden="true" />
+                    <div className="timeline-meta">
+                      <span className="mono-badge">{item.period}</span>
+                      {item.badge && <span className="live-badge">{item.badge}</span>}
                     </div>
-                    <div className="skill-track">
-                      <span style={{ width: `${value}%` }} />
+                    <h4>{item.title}</h4>
+                    <p className="timeline-org">
+                      {item.organization}
+                      {item.location ? ` · ${item.location}` : ''}
+                    </p>
+                    {item.bullets && (
+                      <ul className="timeline-list">
+                        {item.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="timeline-col">
+              <div className="col-heading">
+                <GraduationCap size={19} />
+                <h3>Education</h3>
+              </div>
+              <div className="timeline-track">
+                {education.map((item) => (
+                  <article className="surface-card timeline-card" key={`${item.title}-${item.period}`}>
+                    <span className="timeline-node" aria-hidden="true" />
+                    <div className="timeline-meta">
+                      <span className="mono-badge">{item.period}</span>
+                      {item.badge && <span className="accent-badge">{item.badge}</span>}
                     </div>
-                  </div>
+                    <h4>{item.title}</h4>
+                    <p className="timeline-org">{item.organization}</p>
+                    {item.description && <p className="timeline-desc">{item.description}</p>}
+                  </article>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        <section id="clients" className="section-pad section-line">
-          <SectionTitle eyebrow="TECHNOLOGY STACK" title="Tools & Platforms" align="left" />
-          <div className="tools-grid">
-            {tools.map((tool) => (
-              <div className="neo-card tool-card" key={tool}>
-                {tool}
+        {/* SKILLS MATRIX */}
+        <section id="skills" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="TECHNICAL TOOLKIT"
+            title="Skills & Platforms"
+            subtitle="Organized by operational domain — clearly separating production tools from hands-on lab and certification knowledge."
+          />
+
+          <div className="skills-matrix">
+            {skillGroups.map((group) => (
+              <div className="surface-card skill-group-card" key={group.title}>
+                <h3>{group.title}</h3>
+                <p className="skill-group-sub">{group.subtitle}</p>
+                <div className="chip-row">
+                  {group.items.map((item) => (
+                    <span className="chip chip-solid" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="pricing" className="section-pad section-line pricing-section">
-          <SectionTitle eyebrow="PRICING" title="Service Packages" align="left" />
-          <div className="pricing-grid">
-            {plans.map((plan) => (
-              <article className={plan.featured ? 'neo-card plan-card featured' : 'neo-card plan-card'} key={plan.name}>
-                {plan.featured && <span className="recommended">Recommended</span>}
-                <h3>{plan.name}</h3>
-                <div className="price-row">
-                  <p>{plan.subtitle}</p>
-                  <strong>{plan.price}</strong>
+        {/* CERTIFICATIONS & TRYHACKME */}
+        <section id="certifications" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="CREDENTIALS & PRACTICE"
+            title="Certifications & TryHackMe"
+            subtitle="Industry-recognized defensive security, networking, cloud, and AI security certifications paired with continuous hands-on labs."
+          />
+
+          <div className="surface-card thm-banner">
+            <div className="thm-info">
+              <div className="thm-icon">
+                <Trophy size={26} />
+              </div>
+              <div>
+                <p className="eyebrow tight">TRYHACKME GLOBAL RANKING</p>
+                <h3>
+                  {tryHackMeSpotlight.rank} Globally · {tryHackMeSpotlight.league}
+                </h3>
+                <p>
+                  {tryHackMeSpotlight.path} · {tryHackMeSpotlight.events}
+                </p>
+              </div>
+            </div>
+            <a
+              className="btn btn-primary"
+              href={tryHackMeSpotlight.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Verify Profile <ExternalLink size={16} />
+            </a>
+          </div>
+
+          <div className="certs-grid">
+            {certifications.map((cert) => (
+              <div
+                className={cert.highlight ? 'surface-card cert-tile featured' : 'surface-card cert-tile'}
+                key={cert.title}
+              >
+                <div className="cert-tile-head">
+                  <Award size={20} />
+                  <span className="cert-cat">{cert.category}</span>
                 </div>
-                <ul>
-                  {plan.features.map((feature) => (
-                    <li key={feature}>
-                      <Check size={16} /> {feature}
+                <h4>{cert.title}</h4>
+                <p>{cert.issuer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ARTICLES */}
+        <section id="articles" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="FIELD NOTES"
+            title="Technical Writing"
+            subtitle="Concise notes on Elastic SIEM triage, closed-loop SOC automation, and resilient multi-site networks."
+          />
+
+          <div className="cards-grid articles-grid">
+            {articles.map((article) => (
+              <article
+                className="surface-card article-card"
+                key={article.id}
+                onClick={() => setSelectedArticle(article)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedArticle(article);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="article-meta">
+                  <span className="mono-badge">{article.category}</span>
+                  <span>
+                    {article.date} · {article.readTime}
+                  </span>
+                </div>
+                <h3>{article.title}</h3>
+                <p>{article.excerpt}</p>
+                <div className="card-cta">
+                  <BookOpen size={15} />
+                  <span>Read article</span>
+                  <ArrowUpRight size={15} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ENGAGEMENT */}
+        <section id="opportunities" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="WORK TOGETHER"
+            title="How I Can Help"
+            subtitle="Available for full-time defensive security roles and targeted SIEM or network hardening engagements."
+          />
+
+          <div className="cards-grid engagement-grid">
+            {engagementModes.map((mode, idx) => (
+              <article
+                className={idx === 0 ? 'surface-card engage-card primary' : 'surface-card engage-card'}
+                key={mode.title}
+              >
+                <span className="engage-badge">{mode.badge}</span>
+                <h3>{mode.title}</h3>
+                <p className="engage-sub">{mode.subtitle}</p>
+                <p className="engage-desc">{mode.description}</p>
+                <ul className="engage-list">
+                  {mode.points.map((pt) => (
+                    <li key={pt}>
+                      <CheckCircle2 size={15} />
+                      <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
-                <a href="#contact" className="btn btn-soft full-btn">
-                  Start Project
+                <a className={idx === 0 ? 'btn btn-primary full-w' : 'btn btn-surface full-w'} href="#contact">
+                  {mode.cta}
                 </a>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="blog" className="section-pad section-line">
-          <SectionTitle eyebrow="VISIT MY BLOG AND KEEP YOUR FEEDBACK" title="My Blog" />
-          <div className="grid blog-grid">
-            {blogPosts.map((post) => (
-              <button
-                key={post.title}
-                className="neo-card blog-card"
-                onClick={() => setSelectedBlog(post.title)}
-                style={{ textAlign: 'left', width: '100%', border: 'none', cursor: 'pointer' }}
-              >
-                <div className="blog-thumb">
-                  <img src={post.image} alt={`${post.title} blog thumbnail`} loading="lazy" />
-                </div>
-                <div className="project-meta">
-                  <span>{post.category}</span>
-                  <span>{post.read}</span>
-                </div>
-                <h3>{post.title}</h3>
-              </button>
-            ))}
-          </div>
-        </section>
+        {/* CONTACT */}
+        <section id="contact" className="section section-divider" data-reveal>
+          <SectionHeader
+            eyebrow="GET IN TOUCH"
+            title="Contact Me"
+            subtitle="Reach out for SOC Analyst, Network Security Engineer, or SIEM consulting opportunities."
+          />
 
-        <section id="contact" className="section-pad section-line contact-section">
-          <SectionTitle eyebrow="CONTACT" title="Contact With Me" />
-          <div className="contact-layout">
-            <aside className="neo-card contact-card">
-              <img src={hasibPhoto} alt="Md Hasibul Islam" />
-              <h3>{profile.name}</h3>
-              <p className="role">{profile.role}</p>
-              <p>
-                I am available for freelance work, infrastructure support, network setup, server administration
-                and IT consultation.
-              </p>
-              <div className="contact-info">
-                <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>
-                  <Phone size={18} /> {profile.phone}
-                </a>
-                <a href={`mailto:${profile.email}`}>
-                  <Mail size={18} /> {profile.email}
-                </a>
-                <span>
-                  <MapPin size={18} /> {profile.location}
-                </span>
-              </div>
-              <div className="social-row compact">
+          <div className="contact-grid">
+            <div className="surface-card contact-info-card">
+              <div className="contact-profile">
+                <img src={hasibPhoto} alt={profile.name} />
                 <div>
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-                    <Linkedin />
-                  </a>
-                  <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
-                    <Github />
-                  </a>
+                  <h3>{profile.name}</h3>
+                  <p>{profile.headline}</p>
                 </div>
               </div>
-            </aside>
 
-            <form className="neo-card contact-form" onSubmit={handleSubmit}>
-              <div className="form-grid">
+              <div className="contact-rows">
+                <a href={profile.phoneHref} className="contact-row">
+                  <span className="contact-icon"><Phone size={18} /></span>
+                  <span>
+                    <small>Phone</small>
+                    <strong>{profile.phone}</strong>
+                  </span>
+                </a>
+                <a href={`mailto:${profile.email}`} className="contact-row">
+                  <span className="contact-icon"><Mail size={18} /></span>
+                  <span>
+                    <small>Email</small>
+                    <strong>{profile.email}</strong>
+                  </span>
+                </a>
+                <div className="contact-row static">
+                  <span className="contact-icon"><MapPin size={18} /></span>
+                  <span>
+                    <small>Location</small>
+                    <strong>{profile.location}</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div className="contact-socials">
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                  <Linkedin size={18} />
+                </a>
+                <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                  <Github size={18} />
+                </a>
+                <a href={profile.tryhackme} target="_blank" rel="noreferrer" aria-label="TryHackMe">
+                  <Flag size={18} />
+                </a>
+                <a className="btn btn-outline cv-inline-btn" href={profile.cv} download>
+                  <Download size={16} /> Download CV
+                </a>
+              </div>
+            </div>
+
+            <form className="surface-card contact-form" onSubmit={handleSubmit}>
+              <div className="form-row">
                 <label>
-                  Your Name
+                  <span>Your Name</span>
                   <input
                     type="text"
+                    name="name"
+                    placeholder="Md Rahim"
                     value={form.name}
-                    onChange={(event) => updateField('name', event.target.value)}
+                    onChange={(e) => updateField('name', e.target.value)}
                     required
-                    minLength={2}
                   />
                 </label>
                 <label>
-                  Phone Number
+                  <span>Phone Number</span>
                   <input
                     type="tel"
-                    value={form.phone}
-                    onChange={(event) => updateField('phone', event.target.value)}
+                    name="phone"
                     placeholder="Optional"
+                    value={form.phone}
+                    onChange={(e) => updateField('phone', e.target.value)}
                   />
                 </label>
               </div>
               <label>
-                Email
+                <span>Email</span>
                 <input
                   type="email"
+                  name="email"
+                  placeholder="you@company.com"
                   value={form.email}
-                  onChange={(event) => updateField('email', event.target.value)}
+                  onChange={(e) => updateField('email', e.target.value)}
                   required
                 />
               </label>
               <label>
-                Subject
+                <span>Subject</span>
                 <input
                   type="text"
+                  name="subject"
+                  placeholder="SOC Analyst Role / Security Inquiry"
                   value={form.subject}
-                  onChange={(event) => updateField('subject', event.target.value)}
+                  onChange={(e) => updateField('subject', e.target.value)}
                   required
-                  minLength={3}
                 />
               </label>
               <label>
-                Your Message
+                <span>Message</span>
                 <textarea
-                  rows={7}
+                  name="message"
+                  rows={5}
+                  placeholder="Share role details, timeline, or project scope..."
                   value={form.message}
-                  onChange={(event) => updateField('message', event.target.value)}
+                  onChange={(e) => updateField('message', e.target.value)}
                   required
                   minLength={10}
                 />
               </label>
 
-              {/* Honeypot field for spam protection (Web3Forms) - keep this hidden */}
               <input
                 type="checkbox"
                 name="botcheck"
-                className="hidden"
                 style={{ display: 'none' }}
                 tabIndex={-1}
                 autoComplete="off"
               />
 
-              <button className="btn btn-primary submit-btn" type="submit" disabled={status === 'loading'}>
-                {status === 'loading' ? <Loader2 className="spin" size={18} /> : <Send size={18} />}
+              <button className="btn btn-primary full-w" type="submit" disabled={status === 'loading'}>
+                {status === 'loading' ? <Loader2 className="spin" size={17} /> : <Send size={17} />}
                 Send Message
               </button>
               {statusText && <p className={`form-status ${status}`}>{statusText}</p>}
@@ -803,133 +1149,231 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer">
-        <a className="brand" href="#home">
-          <img src={hasibPhoto} alt="Md Hasibul Islam" />
-          <span>HASIB</span>
-        </a>
-        <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <a className="brand" href="#home">
+            <img src={hasibPhoto} alt={profile.name} />
+            <span className="brand-text">
+              {profile.monogram}
+              <span className="brand-dot">.</span>
+            </span>
+          </a>
+          <p className="footer-copy">© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+          <div className="footer-links">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={profile.tryhackme} target="_blank" rel="noreferrer">TryHackMe</a>
+          </div>
+        </div>
       </footer>
 
-      {/* Blog Modal */}
-      {selectedBlog && blogContents[selectedBlog] && (
+      {showScrollTop && (
+        <a className="scroll-top" href="#home" aria-label="Back to top">
+          <ChevronUp size={20} />
+        </a>
+      )}
+
+      {/* PROJECT DETAIL MODAL */}
+      {selectedProject && (
         <div
-          className="blog-modal-overlay"
-          onClick={() => setSelectedBlog(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0,0,0,0.6)',
-            zIndex: 100,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-          }}
+          className="modal-overlay"
+          onClick={() => setSelectedProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
         >
-          <div
-            className="neo-card blog-modal"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '820px',
-              width: '100%',
-              maxHeight: '85vh',
-              overflowY: 'auto',
-              padding: '40px',
-              position: 'relative',
-            }}
-          >
+          <div className="modal-dialog surface-card" onClick={(e) => e.stopPropagation()}>
             <button
-              onClick={() => setSelectedBlog(null)}
-              style={{
-                position: 'absolute',
-                top: '20px',
-                right: '24px',
-                background: 'none',
-                border: 'none',
-                fontSize: '28px',
-                cursor: 'pointer',
-                color: '#666',
-              }}
+              type="button"
+              className="modal-close"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
             >
-              ×
+              <X size={20} />
             </button>
+            <div className="modal-eyebrow-row">
+              <span className="mono-badge">{selectedProject.category}</span>
+              <span className="muted-meta">{selectedProject.org}</span>
+            </div>
+            <h2 id="project-modal-title">{selectedProject.title}</h2>
+            <p className="modal-lead">{selectedProject.overview}</p>
 
-            <div style={{ marginBottom: '20px' }}>
-              <span style={{
-                background: 'var(--accent)',
-                color: 'white',
-                padding: '4px 14px',
-                borderRadius: '999px',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                letterSpacing: '0.5px'
-              }}>
-                {blogContents[selectedBlog].category}
-              </span>
-              <span style={{ marginLeft: '12px', color: '#666', fontSize: '0.9rem' }}>
-                {blogContents[selectedBlog].read}
-              </span>
+            <h3 className="modal-subhead">Key Contributions</h3>
+            <ul className="modal-list">
+              {selectedProject.highlights.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={16} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="outcome-box">
+              <strong>Outcome:</strong> {selectedProject.outcome}
             </div>
 
-            <h2 style={{ marginBottom: '24px', fontSize: '1.85rem', lineHeight: '1.3' }}>
-              {selectedBlog}
-            </h2>
-
-            <div style={{ lineHeight: '1.75', color: '#333', whiteSpace: 'pre-line' }}>
-              {blogContents[selectedBlog].content}
-            </div>
-
-            <div style={{ marginTop: '40px', paddingTop: '24px', borderTop: '1px solid #eee' }}>
-              <button
-                onClick={() => setSelectedBlog(null)}
-                className="btn btn-soft"
-                style={{ width: '100%' }}
-              >
-                Close Article
-              </button>
+            <div className="chip-row modal-chips">
+              {selectedProject.stack.map((tech) => (
+                <span className="chip chip-solid" key={tech}>
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       )}
 
-      <a className="scroll-top" href="#home" aria-label="Back to top">
-        <ChevronUp />
-      </a>
-    </>
-  );
-}
+      {/* CAPSTONE FULL CASE STUDY MODAL */}
+      {capstoneModalOpen && (
+        <div
+          className="modal-overlay"
+          onClick={() => setCapstoneModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="capstone-modal-title"
+        >
+          <div className="modal-dialog modal-wide surface-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setCapstoneModalOpen(false)}
+              aria-label="Close Capstone case study"
+            >
+              <X size={20} />
+            </button>
+            <div className="modal-eyebrow-row">
+              <span className="mono-badge">M.SC. CAPSTONE · BUP</span>
+              <span className="muted-meta">{capstoneProject.badge}</span>
+            </div>
+            <h2 id="capstone-modal-title">{capstoneProject.title}</h2>
+            <p className="modal-lead">{capstoneProject.subtitle}</p>
 
-function SectionTitle({ eyebrow, title, align = 'center' }: { eyebrow: string; title: string; align?: 'left' | 'center' }) {
-  return (
-    <div className={`section-title ${align === 'left' ? 'align-left' : ''}`}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
+            <button
+              type="button"
+              className="arch-preview modal-arch"
+              onClick={() => setLightboxOpen(true)}
+            >
+              <img
+                src={capstoneArchitecture}
+                alt="Capstone Adaptive Security Framework Architecture"
+              />
+              <span className="arch-zoom-hint">
+                <ZoomIn size={15} /> Open full-resolution diagram
+              </span>
+            </button>
+
+            <h3 className="modal-subhead">Gemini AI Triage Sample Findings (DefectDojo Synced)</h3>
+            <div className="ai-grid">
+              {capstoneProject.aiSampleFindings.map((finding) => (
+                <div className="ai-card" key={finding.id}>
+                  <div className="ai-card-head">
+                    <strong>{finding.id}: {finding.title}</strong>
+                    <span className={finding.severity === 'High' ? 'sev-pill high' : 'sev-pill medium'}>
+                      {finding.severity}
+                    </span>
+                  </div>
+                  <p><strong>Verdict:</strong> {finding.verdict}</p>
+                  <p><strong>Mitigation:</strong> {finding.mitigation}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="outcome-box">
+              <strong>Engineering Highlight:</strong> Solved DefectDojo XML import rejection (HTTP 400) by inserting a dedicated n8n transformation node to assign <code>zap_report.xml</code> and <code>text/xml</code> MIME metadata, enabling end-to-end closed-loop re-scanning with <code>executeOnce: true</code>.
+            </div>
+            <p className="lab-disclaimer">{capstoneProject.note}</p>
+          </div>
+        </div>
+      )}
+
+      {/* ARTICLE MODAL */}
+      {selectedArticle && (
+        <div
+          className="modal-overlay"
+          onClick={() => setSelectedArticle(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="article-modal-title"
+        >
+          <div className="modal-dialog surface-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setSelectedArticle(null)}
+              aria-label="Close article"
+            >
+              <X size={20} />
+            </button>
+            <div className="modal-eyebrow-row">
+              <span className="mono-badge">{selectedArticle.category}</span>
+              <span className="muted-meta">
+                {selectedArticle.date} · {selectedArticle.readTime}
+              </span>
+            </div>
+            <h2 id="article-modal-title">{selectedArticle.title}</h2>
+            <div className="article-body">
+              {selectedArticle.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+            <div className="outcome-box">
+              <strong>Key Takeaways</strong>
+              <ul className="modal-list compact">
+                {selectedArticle.takeaways.map((t) => (
+                  <li key={t}>
+                    <CheckCircle2 size={15} />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* FULLSCREEN ARCHITECTURE LIGHTBOX */}
+      {lightboxOpen && (
+        <div
+          className="modal-overlay lightbox-overlay"
+          onClick={() => setLightboxOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full-resolution Capstone architecture diagram"
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Close diagram preview"
+          >
+            <X size={24} />
+          </button>
+          <img
+            className="lightbox-img"
+            src={capstoneArchitecture}
+            alt="Full-resolution Automated VAPT-Driven Adaptive Security Framework Architecture"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
 
-function Timeline({ title, icon, items }: { title: string; icon: ReactNode; items: TimelineItem[] }) {
+function SectionHeader({
+  eyebrow,
+  title,
+  subtitle,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}) {
   return (
-    <div className="timeline-column">
-      <div className="timeline-head">
-        {icon}
-        <h3>{title}</h3>
-      </div>
-      <div className="timeline">
-        {items.map((item) => (
-          <article className="neo-card timeline-item" key={`${item.title}-${item.period}`}>
-            <div className="timeline-dot" />
-            <p className="period">{item.period}</p>
-            <div className="timeline-title-row">
-              <h4>{item.title}</h4>
-              {item.badge && <span>{item.badge}</span>}
-            </div>
-            <p className="organization">{item.organization}</p>
-            <p>{item.description}</p>
-          </article>
-        ))}
-      </div>
+    <div className="section-header">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p className="section-subtitle">{subtitle}</p>
     </div>
   );
 }

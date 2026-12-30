@@ -1,13 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio website of Md Hasibul Islam, Network & Server Administrator and IT Infrastructure Specialist based in Dhaka, Bangladesh."
+      content="Portfolio of Md Hasibul Islam — SOC Analyst and Network & Information Security Engineer with 5+ years of experience in Elastic SIEM, Wazuh, FortiGate, MikroTik, AWS/Azure, and enterprise infrastructure."
     />
-    <title>Md Hasibul Islam | IT Infrastructure Portfolio</title>
+    <meta property="og:title" content="Md Hasibul Islam | SOC Analyst & Network Security Engineer" />
+    <meta
+      property="og:description"
+      content="5+ years in SIEM monitoring, alert triage, incident investigation, firewall security, and enterprise IT infrastructure. CompTIA CySA+, AWS SAA, CCNA, MTCNA, CLLMSE."
+    />
+    <meta property="og:type" content="website" />
+    <title>Md Hasibul Islam | SOC Analyst &amp; Network Security Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hasib-theme');
+          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
