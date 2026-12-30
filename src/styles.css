@@ -1357,7 +1357,29 @@ a.btn-cv:hover:not(:disabled) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--accent);
+  gap: 10px;
+}
+
+.cert-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cert-tile:hover .cert-logo {
+  transform: scale(1.08) translateY(-1px);
 }
 
 .cert-cat {

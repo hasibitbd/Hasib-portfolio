@@ -38,7 +38,10 @@ export type SkillGroup = {
   items: string[];
 };
 
+export type CertLogoId = 'cysa' | 'thm' | 'cllmse' | 'aws' | 'ccna' | 'mtcna' | 'github';
+
 export type CertificationItem = {
+  id: CertLogoId;
   title: string;
   issuer: string;
   category: string;
@@ -497,13 +500,13 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const certifications: CertificationItem[] = [
-  { title: 'CompTIA Cybersecurity Analyst (CySA+)', issuer: 'CompTIA', category: 'Defensive Security', highlight: true },
-  { title: 'SOC Level 1 Learning Path', issuer: 'TryHackMe', category: 'SOC Operations', highlight: true },
-  { title: 'Certified LLM Security Expert (CLLMSE)', issuer: 'AI Security Credential', category: 'AI & LLM Security', highlight: true },
-  { title: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', category: 'Cloud' },
-  { title: 'Cisco Certified Network Associate (CCNA)', issuer: 'Cisco', category: 'Networking' },
-  { title: 'MikroTik Certified Network Associate (MTCNA)', issuer: 'MikroTik', category: 'Networking' },
-  { title: 'GitHub Foundations Certification', issuer: 'GitHub', category: 'Platforms' },
+  { id: 'cysa', title: 'CompTIA Cybersecurity Analyst (CySA+)', issuer: 'CompTIA', category: 'Defensive Security', highlight: true },
+  { id: 'thm', title: 'SOC Level 1 Learning Path', issuer: 'TryHackMe', category: 'SOC Operations', highlight: true },
+  { id: 'cllmse', title: 'Certified LLM Security Expert (CLLMSE)', issuer: 'AI Security Credential', category: 'AI & LLM Security', highlight: true },
+  { id: 'aws', title: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', category: 'Cloud' },
+  { id: 'ccna', title: 'Cisco Certified Network Associate (CCNA)', issuer: 'Cisco', category: 'Networking' },
+  { id: 'mtcna', title: 'MikroTik Certified Network Associate (MTCNA)', issuer: 'MikroTik', category: 'Networking' },
+  { id: 'github', title: 'GitHub Foundations Certification', issuer: 'GitHub', category: 'Platforms' },
 ];
 
 export const tryHackMeSpotlight = {
@@ -570,6 +573,63 @@ export const articles: ArticleItem[] = [
       'Isolate POS, CCTV, staff, and guest networks with dedicated VLANs and firewall ACLs.',
       'Deploy dual-ISP failover for business-critical retail branches.',
       'Maintain live network diagrams, asset inventories, and change records.',
+    ],
+  },
+  {
+    id: 'llm-security-owasp',
+    category: 'LLM SECURITY',
+    readTime: '5 min read',
+    date: 'Dec 2026',
+    title: 'Prompt Injection & OWASP Top 10 for LLM Applications: A Defender’s Overview',
+    excerpt:
+      'Key security risks when integrating large language models into internal tools and SOC workflows — and practical guardrails inspired by CLLMSE.',
+    paragraphs: [
+      'As more teams integrate LLMs into helpdesks, internal search, and SOC triage pipelines, models introduce an unfamiliar attack surface: untrusted text can double as executable instruction. That is why prompt injection — both direct and indirect through logs, web pages, or emails — sits at the top of modern AI security concerns.',
+      'In a SOC workflow, indirect prompt injection is especially important to anticipate. Attackers can embed misleading instructions inside HTTP user agents, URL parameters, or phishing payloads hoping an AI summarizer classifies malicious activity as benign or recommends unsafe allow-listing.',
+      'Defense starts with treating LLM output as untrusted data. Enforce strict structured JSON schemas, apply least-privilege API permissions, keep sensitive secrets out of prompts, and require a human-in-the-loop review before any automated block, whitelist, or ticket closure executes.',
+    ],
+    takeaways: [
+      'Treat logs, emails, and web payloads sent to an LLM as untrusted input that may carry indirect prompt injection.',
+      'Never let an LLM execute privileged firewall, WAF, or IAM changes without validation and human approval.',
+      'Apply least privilege, output schema validation, and secret redaction across every AI-assisted workflow.',
+    ],
+  },
+  {
+    id: 'firewall-hygiene',
+    category: 'FIREWALL',
+    readTime: '4 min read',
+    date: 'Nov 2026',
+    title: 'FortiGate & MikroTik Firewall Hygiene: Rule Reviews, Access Control & Logs',
+    excerpt:
+      'How regular policy audits, least-privilege ACLs, and centralized log visibility keep enterprise firewalls predictable and resilient.',
+    paragraphs: [
+      'Over time, almost every enterprise firewall accumulates temporary exceptions: a vendor rule left open after maintenance, an overly broad ANY-ANY policy added during troubleshooting, or legacy NAT rules pointing to retired servers. Those stale rules quietly widen the attack surface.',
+      'A disciplined rule review checks three basics: does every rule have a clear owner and business justification, is source/destination/port scope as narrow as practical, and does it generate hit counts? Logging denied traffic at zone boundaries (especially between DMZ, user VLANs, and management networks) surfaces lateral movement probes immediately.',
+      'Forwarding firewall events to a central SIEM like Elastic turns isolated block entries into actionable context, helping engineers spot repeated reconnaissance, policy misconfigurations, and unexpected outbound connections early.',
+    ],
+    takeaways: [
+      'Review firewall policies on a recurring schedule to remove expired or overly broad rules.',
+      'Enforce strict zone isolation so untrusted or DMZ hosts cannot reach management interfaces.',
+      'Forward firewall and NAT logs into Elastic SIEM to correlate perimeter blocks with internal telemetry.',
+    ],
+  },
+  {
+    id: 'mitre-log-mapping',
+    category: 'INCIDENT RESPONSE',
+    readTime: '5 min read',
+    date: 'Oct 2026',
+    title: 'Mapping Phishing & Web Attack Logs to MITRE ATT&CK and Cyber Kill Chain',
+    excerpt:
+      'Turning raw Windows Event Logs, Sysmon events, and HTTP alerts into structured investigation timelines for faster SOC escalation.',
+    paragraphs: [
+      'Raw logs tell you what happened at a single second; frameworks like MITRE ATT&CK and the Cyber Kill Chain help explain where an adversary sits in an attack sequence. Framing an alert this way makes escalations much clearer for senior analysts and stakeholders.',
+      'During phishing triage, inspect headers, sender reputation, embedded URLs (using VirusTotal or URLScan.io), and attachment behavior before correlating against authentication and Windows Event Logs. For web attacks, check whether noisy reconnaissance (scanning, 4xx/5xx bursts) escalated into attempted exploitation.',
+      'Documenting each incident chronologically — initial indicator, mapped stage, impacted assets, containment action, and follow-up hardening — turns routine investigations into reusable knowledge that strengthens detection rules over time.',
+    ],
+    takeaways: [
+      'Enrich suspicious URLs and hashes safely via threat intelligence tools like VirusTotal and URLScan.io.',
+      'Correlate Windows Event Logs and Sysmon telemetry with perimeter alerts to build one clean timeline.',
+      'Map confirmed alerts to Cyber Kill Chain or MITRE ATT&CK stages for clearer escalation reporting.',
     ],
   },
 ];

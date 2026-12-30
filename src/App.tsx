@@ -2,7 +2,6 @@ import { CSSProperties, FormEvent, ReactNode, useEffect, useState } from 'react'
 import {
   Activity,
   ArrowUpRight,
-  Award,
   BookOpen,
   Briefcase,
   Building2,
@@ -37,6 +36,7 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react';
+import { CertLogo } from './components/CertLogos';
 import hasibPhoto from './assets/hasib.jpeg';
 import capstoneArchitecture from './assets/capstone-architecture.webp';
 import {
@@ -626,7 +626,7 @@ function App() {
                 key={cert.title}
               >
                 <div className="cert-tile-head">
-                  <Award size={20} />
+                  <CertLogo id={cert.id} />
                   <span className="cert-cat">{cert.category}</span>
                 </div>
                 <h4>{cert.title}</h4>
