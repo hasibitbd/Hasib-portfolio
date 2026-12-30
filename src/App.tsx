@@ -1,4 +1,5 @@
-import { CSSProperties, FormEvent, ReactNode, useEffect, useState } from 'react';
+import type { CSSProperties, FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowUpRight,
@@ -146,6 +147,8 @@ function App() {
   const [capstoneModalOpen, setCapstoneModalOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [activeNav, setActiveNav] = useState('#home');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [form, setForm] = useState<ContactForm>(initialForm);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -173,6 +176,7 @@ function App() {
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setShowScrollTop(y > 420);
+      setHeaderScrolled(y > 24);
       setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
       ticking = false;
     };
@@ -208,6 +212,33 @@ function App() {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const ids = navLinks.map(([, href]) => href.slice(1));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveNav(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] }
+    );
+    sections.forEach((sec) => navObserver.observe(sec));
+    return () => navObserver.disconnect();
+  }, []);
+
+  const handleCardPointerMove = (event: ReactMouseEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  };
 
   const anyModalOpen = Boolean(
     selectedProject || selectedArticle || capstoneModalOpen || lightboxOpen
@@ -312,8 +343,13 @@ function App() {
   return (
     <div className="app-shell">
       <div className="bg-grid" aria-hidden="true" />
+      <div className="ambient-orbs" aria-hidden="true">
+        <span className="orb orb-1" />
+        <span className="orb orb-2" />
+        <span className="orb orb-3" />
+      </div>
 
-      <header className="site-header">
+      <header className={headerScrolled ? 'site-header scrolled' : 'site-header'}>
         <div className="header-inner">
           <a className="brand" href="#home" aria-label="Go to top">
             <img src={hasibPhoto} alt={profile.name} />
@@ -325,7 +361,15 @@ function App() {
 
           <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
             {navLinks.map(([label, href]) => (
-              <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+              <a
+                key={label}
+                href={href}
+                className={activeNav === href ? 'nav-active' : undefined}
+                onClick={() => {
+                  setActiveNav(href);
+                  setMenuOpen(false);
+                }}
+              >
                 {label}
               </a>
             ))}
@@ -480,8 +524,9 @@ function App() {
           <div className="cards-grid focus-grid">
             {focusAreas.map((area, idx) => (
               <article
-                className="surface-card focus-card reveal-stagger"
+                className="surface-card focus-card spotlight-card reveal-stagger"
                 style={{ '--stagger': idx } as CSSProperties}
+                onMouseMove={handleCardPointerMove}
                 key={area.id}
               >
                 <div className="focus-icon">{getFocusIcon(area.icon)}</div>
@@ -620,9 +665,11 @@ function App() {
           </div>
 
           <div className="certs-grid">
-            {certifications.map((cert) => (
+            {certifications.map((cert, idx) => (
               <div
-                className={cert.highlight ? 'surface-card cert-tile featured' : 'surface-card cert-tile'}
+                className={cert.highlight ? 'surface-card cert-tile spotlight-card reveal-stagger featured' : 'surface-card cert-tile spotlight-card reveal-stagger'}
+                style={{ '--stagger': idx } as CSSProperties}
+                onMouseMove={handleCardPointerMove}
                 key={cert.title}
               >
                 <div className="cert-tile-head">
@@ -660,8 +707,9 @@ function App() {
           <div className="cards-grid projects-grid" key={activeFilter}>
             {filteredProjects.map((project, idx) => (
               <article
-                className={`surface-card project-card card-enter accent-${project.accent}`}
+                className={`surface-card project-card spotlight-card card-enter accent-${project.accent}`}
                 style={{ '--stagger': idx } as CSSProperties}
+                onMouseMove={handleCardPointerMove}
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
                 onKeyDown={(e) => {
@@ -948,9 +996,11 @@ function App() {
           />
 
           <div className="cards-grid articles-grid">
-            {articles.map((article) => (
+            {articles.map((article, idx) => (
               <article
-                className="surface-card article-card"
+                className="surface-card article-card spotlight-card reveal-stagger"
+                style={{ '--stagger': idx } as CSSProperties}
+                onMouseMove={handleCardPointerMove}
                 key={article.id}
                 onClick={() => setSelectedArticle(article)}
                 onKeyDown={(e) => {
@@ -991,7 +1041,9 @@ function App() {
           <div className="cards-grid engagement-grid">
             {engagementModes.map((mode, idx) => (
               <article
-                className={idx === 0 ? 'surface-card engage-card primary' : 'surface-card engage-card'}
+                className={idx === 0 ? 'surface-card engage-card spotlight-card reveal-stagger primary' : 'surface-card engage-card spotlight-card reveal-stagger'}
+                style={{ '--stagger': idx } as CSSProperties}
+                onMouseMove={handleCardPointerMove}
                 key={mode.title}
               >
                 <span className="engage-badge">{mode.badge}</span>
