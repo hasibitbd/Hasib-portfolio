@@ -1,77 +1,37 @@
-# Hasib Portfolio Website
+# Md Hasibul Islam — Cybersecurity & SOC Portfolio
 
-Full responsive React + Vite portfolio website for **Md Hasibul Islam** with a working contact form powered by **Web3Forms**.
+Personal portfolio website for **Md Hasibul Islam** (`SOC Analyst | Network & Information Security Engineer`), built with **React 18**, **TypeScript**, and **Vite 6**, auto-deployed via Vercel.
 
-## Features
+**Live Site:** [https://hasib-portfolio-umber.vercel.app/](https://hasib-portfolio-umber.vercel.app/)
 
-- Responsive one-page portfolio website
-- Light neumorphism design inspired by the InBio layout
-- Home, Features, Portfolio, Resume, Skills, Pricing, Blog and Contact sections
-- Hasib profile image included
-- CV PDF included for download
-- Portfolio and blog cards with local images
-- Real contact form using EmailJS
+## Highlights
 
-## Run locally
+- **Dark / Light Theme:** SOC-inspired dark default with persistent light-mode toggle.
+- **Featured M.Sc. Capstone Showcase:** Interactive telemetry dashboard (SVG severity donut chart, 5 Elastic SIEM detection rules), zoomable architecture diagram, and attack-vs-defense lab table.
+- **Interactive Project & Article Modals:** Accessible dialogs (`Escape` to close, focus/aria-labeled) covering enterprise SOC, firewall, migration, and retail infrastructure projects.
+- **Motion System:** GPU-accelerated scroll-progress bar, `IntersectionObserver` section reveals, animated rule bars, tab cross-fades, and `prefers-reduced-motion` support.
+- **Up-to-Date CV Download:** Serves the refreshed 2-page A4 CV PDF from `/Md_Hasibul_Islam_CV.pdf`.
+
+## Local Development
 
 ```bash
-cd "D:\Portfolio site\hasib-portfolio-emailjs-template-hzoitb7\hasib-portfolio"
-npm config set registry https://registry.npmjs.org/
-npm install
+npm ci
 npm run dev
 ```
 
-Then open:
+Build for production:
 
-```text
-http://localhost:5173
+```bash
+npm run build
 ```
 
-## Contact Form (Web3Forms)
+## Contact Form Configuration (Web3Forms)
 
-This portfolio uses **Web3Forms** for the contact form — it's simple, reliable, and doesn't require any backend.
+The contact form submits via **Web3Forms** and reads its key strictly from an environment variable (no key is hardcoded in source code):
 
-### Your Access Key
-
-Your Web3Forms Access Key is configured via environment variable in `.env`:
-
-```env
-VITE_WEB3FORMS_ACCESS_KEY=21ee41d3-2209-4d9e-8d2d-0b2f67716b4e
-```
-
-You can find/manage it here: [https://web3forms.com/dashboard](https://web3forms.com/dashboard)
-
-### How it works
-
-- Form submissions are sent directly to your email via Web3Forms API.
-- No EmailJS, no complex setup.
-- Includes honeypot spam protection.
-- Works perfectly on localhost and after deployment.
-
-### Changing the Access Key (optional)
-
-If you create a new form in Web3Forms:
-
-1. Copy the new **Access Key**
-2. Open `.env` file
-3. Update `VITE_WEB3FORMS_ACCESS_KEY`
-4. Restart the dev server (`npm run dev`)
-
-## Edit blog links
-
-Open `src/App.tsx` and edit the `blogPosts` array:
-
-```ts
-link: 'https://hasibcareer.pro/',
-```
-
-## Important security note
-
-Do not add EmailJS **Private Key** to this React project. The project only needs the **Public Key**.
-
-## Important Notes
-
-- The contact form is now powered by **Web3Forms** (much simpler than EmailJS).
-- Submissions go directly to your email: `hasib.it.bd@gmail.com`
-- Includes basic spam protection via honeypot.
-- No environment variables needed for the form.
+1. Copy `.env.example` to `.env` for local testing:
+   ```env
+   VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
+   ```
+2. On **Vercel**, add `VITE_WEB3FORMS_ACCESS_KEY` under **Project Settings → Environment Variables** and redeploy.
+3. Because older git history previously contained an access key, consider rotating the key in the [Web3Forms Dashboard](https://web3forms.com/dashboard).
